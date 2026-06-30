@@ -3,14 +3,506 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Klamath Restoration Change Review - Pass 18</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>Klamath Restoration Change Review - Final</title>
+  <style>
+/* Inline CSS hotfix: Render-safe styling. */
+:root{--bg:#050b14;--panel:#0d1727;--panel2:#111e31;--line:#263a55;--line2:#1c5e8e;--text:#f3fbff;--muted:#b8cbe0;--cyan:#43d8ff;--blue:#2fbaff;--green:#54df86;--yellow:#ffd45f;--purple:#b9a1ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% -20%,#102d4d 0,#06101d 45%,#02060b 100%);font-family:Segoe UI,Inter,Arial,sans-serif;color:var(--text);overflow-x:hidden}.app-shell{width:min(1760px,100vw);margin:0 auto;padding:18px 22px 14px}.topbar{display:grid;grid-template-columns:minmax(0,1fr) 545px;gap:18px;align-items:start;padding:4px 0 14px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:.22em;font-weight:900;font-size:12px}h1{font-size:37px;line-height:1.02;margin:8px 0 4px;letter-spacing:-.035em}.brand-block p{font-size:19px;margin:0;color:#d7eaff}.chip-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.chip-row span{font-size:12px;border:1px solid var(--line);background:#0a1728;border-radius:999px;padding:8px 13px;color:#dff6ff}.chip-row .warn{color:var(--yellow)}.objective-card{display:grid;grid-template-columns:54px 1fr;gap:14px;background:rgba(14,25,42,.9);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:110px;box-shadow:0 18px 50px rgba(0,0,0,.25)}.target-icon{font-size:38px;color:var(--blue);line-height:1}.objective-card b{display:block;color:#7cdfff;font-size:15px}.objective-card p{margin:5px 0 0;font-size:14px;line-height:1.38;color:#e6f4ff}.main-grid{display:grid;grid-template-columns:minmax(0,1fr) 405px;gap:14px;margin-top:14px}.map-card,.verdict-card,.bottom-row,.footer-proof,.details-dialog{background:rgba(13,24,40,.96);border:1px solid var(--line);border-radius:17px;box-shadow:0 20px 55px rgba(0,0,0,.25)}.map-card{padding:12px}.map-card-head{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;margin-bottom:10px}.map-card-head h2{margin:0 0 4px;font-size:23px}.map-card-head p{margin:0;color:#b9d8f3;font-size:14px}.focus-tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.layer-tab{background:#0a1424;border:1px solid var(--line);color:#f3fbff;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800;cursor:pointer}.layer-tab.active{background:#113d5f;border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,186,255,.13) inset;color:#fff}.review-surface{position:relative;height:475px;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#091828}.surface-svg{position:absolute;inset:0;width:100%;height:100%;display:block}.view-label,.inset,.caption,.scale{position:absolute;z-index:3;background:rgba(4,13,25,.82);border:1px solid rgba(180,215,255,.16);border-radius:11px;box-shadow:0 12px 28px rgba(0,0,0,.28)}.view-label{padding:10px 12px;min-width:190px}.view-label strong{display:block;font-size:19px}.view-label span,.inset small,.caption span{color:#c4d8ed;font-size:13px}.before{left:18px;top:18px}.after{left:52%;top:18px}.inset{left:18px;bottom:20px;padding:11px 13px;min-width:145px}.inset .dot{display:inline-block;width:10px;height:10px;background:var(--blue);border-radius:50%;margin-right:8px}.inset b{display:inline;color:#c9f4ff}.inset small{display:block;margin-left:18px}.split-handle{position:absolute;top:0;bottom:0;left:50%;z-index:4;border-left:2px solid rgba(239,255,255,.55)}.split-handle span{position:absolute;top:50%;left:-19px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ecfaff;color:#0a2134;font-weight:900;box-shadow:0 4px 18px rgba(0,0,0,.25)}.scale{right:22px;bottom:112px;padding:7px 11px;font-size:12px;color:#e6f8ff}.caption{right:22px;bottom:24px;padding:13px 16px;width:min(390px,38%)}.caption strong{display:block;font-size:18px}.caption span{display:block;line-height:1.38;margin-top:4px}.reservoir-label{fill:#5ee7ff;font-size:25px;font-weight:900;text-shadow:0 3px 8px #00101a}.review-pin circle{fill:#199fe8;stroke:#ddf9ff;stroke-width:4}.review-pin text{fill:#fff;font-size:22px;font-weight:900;text-anchor:middle}.active-intel{margin-top:9px;border:1px solid #1b5c87;border-radius:13px;background:#082239;padding:10px 14px;font-size:15px}.active-intel b{margin-right:10px}.active-intel span{color:#e1f5ff}.source-lanes{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.source-lanes.visible-rail{margin-top:9px}.source-lanes span{background:#101d31;border:1px solid var(--line);border-radius:11px;padding:8px 9px;font-size:12px;color:#d6eaff;min-height:50px}.source-lanes span b{display:block;color:var(--cyan);font-size:12px;text-transform:uppercase;letter-spacing:.04em}.verdict-card{padding:20px}.verdict-card h2{font-size:27px;margin:0 0 10px}.claim-text{font-size:18px;line-height:1.43;font-weight:850;margin:0 0 14px}.verdicts{display:grid;gap:11px}.verdict{display:grid;grid-template-columns:44px 1fr 82px;gap:11px;align-items:center;background:#101d31;border:1px solid var(--line);border-radius:14px;padding:11px}.verdict.selected{border-color:var(--blue);box-shadow:0 0 0 1px rgba(47,186,255,.42) inset}.verdict span:first-child{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:900}.supported span:first-child{background:#0d6c3b;color:#93ffb7}.partial span:first-child{background:#6c5010;color:var(--yellow)}.weak span:first-child{background:#4a3280;color:#dacaff}.verdict b{display:block;line-height:1.1}.verdict small{display:block;color:#c6d9ef;line-height:1.22;margin-top:4px}.verdict strong{text-align:right;font-size:14px}.supported strong{color:var(--green)}.partial strong{color:var(--yellow)}.weak strong{color:var(--purple)}.action-card{border-top:1px solid var(--line);margin-top:14px;padding-top:13px}.action-card h3{font-size:20px;margin:0 0 7px}.action-card ul{margin:0;padding-left:21px;line-height:1.7;color:#f5fbff}.details-button{background:#0d263f;border:1px solid var(--blue);color:#f2fbff;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer}.details-button.compact{width:100%;margin-top:13px}.bottom-row{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;align-items:stretch;margin-top:12px;padding:10px}.orchestration-mini{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.orchestration-mini span,.mini-proof{background:#101d31;border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-size:13px;color:#d6eaff}.orchestration-mini b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#123e5e;color:#83e8ff;margin-right:5px}.mini-proof b{color:#7fe8ff}.footer-proof{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:10px;padding:10px 14px;font-size:14px;color:#dff4ff}.footer-proof b{color:#7fe8ff}.footer-proof span{color:#7af0b1;font-weight:900;white-space:nowrap}.details-dialog{width:min(970px,92vw);border-color:var(--blue);padding:22px;color:var(--text);background:#0b1726}.details-dialog::backdrop{background:rgba(0,0,0,.72)}.close{float:right;border:1px solid var(--line);background:#13243b;color:#fff;border-radius:50%;width:34px;height:34px;font-size:22px;cursor:pointer}.dialog-lead{color:#c4daef}.details-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.details-grid section{border:1px solid var(--line);background:#111f34;border-radius:14px;padding:14px}.details-grid h3{margin:0 0 8px;color:#75dfff}.details-grid ul{margin:0;padding-left:20px;line-height:1.55}.details-grid p{line-height:1.5;margin:0;color:#d8eaf8}body[data-mode="imagery"] .before-water,body[data-mode="imagery"] .after-river-fill{filter:drop-shadow(0 0 12px #49dfff);opacity:1}body[data-mode="hydrology"] .after-channel-line,body[data-mode="hydrology"] .after-river-fill{filter:drop-shadow(0 0 16px #52e6ff);opacity:1}body[data-mode="hydrology"] .sediment-a,body[data-mode="hydrology"] .sediment-b,body[data-mode="hydrology"] .veg-a,body[data-mode="hydrology"] .veg-b{opacity:.17}body[data-mode="terrain"] .sediment-a,body[data-mode="terrain"] .sediment-b{filter:drop-shadow(0 0 16px #ffd45f);opacity:.94}body[data-mode="terrain"] .before-water,body[data-mode="terrain"] .after-river-fill{opacity:.36}body[data-mode="ndvi"] .veg-a,body[data-mode="ndvi"] .veg-b{filter:drop-shadow(0 0 18px #54df86);opacity:.88}body[data-mode="ndvi"] .before-water,body[data-mode="ndvi"] .after-river-fill,body[data-mode="ndvi"] .sediment-a,body[data-mode="ndvi"] .sediment-b{opacity:.25}body[data-mode="annotations"] .review-pin{filter:drop-shadow(0 0 13px #2fbaff)}body[data-mode="annotations"] .sediment-a,body[data-mode="annotations"] .veg-a,body[data-mode="annotations"] .after-channel-line{filter:drop-shadow(0 0 7px rgba(47,186,255,.8))}body[data-mode="imagery"] .source-lanes span:nth-child(1),body[data-mode="imagery"] .source-lanes span:nth-child(2),body[data-mode="hydrology"] .source-lanes span:nth-child(5),body[data-mode="terrain"] .source-lanes span:nth-child(3),body[data-mode="ndvi"] .source-lanes span:nth-child(4),body[data-mode="annotations"] .source-lanes span{border-color:var(--blue);background:#12314c;box-shadow:0 0 0 1px rgba(47,186,255,.22) inset}@media(max-width:1180px){.topbar,.main-grid,.bottom-row{grid-template-columns:1fr}.objective-card{grid-template-columns:44px 1fr}.review-surface{height:430px}.source-lanes,.orchestration-mini{grid-template-columns:1fr 1fr}.footer-proof{display:block}.footer-proof span{display:block;margin-top:5px}.details-grid{grid-template-columns:1fr}}
+
+/* Pass 11 — Hero Surface Recovery overrides */
+.recovered-hero{height:470px;background:#07111d;position:relative;border-color:#29445f;box-shadow:inset 0 0 0 1px rgba(67,216,255,.06), 0 22px 44px rgba(0,0,0,.24)}
+.hero-surface-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.08) contrast(1.03) brightness(.94)}
+.recovered-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,18,.02),rgba(2,8,14,.16));pointer-events:none}
+.focus-glow{position:absolute;z-index:3;opacity:0;pointer-events:none;border-radius:22px;transition:opacity .18s ease, transform .18s ease;mix-blend-mode:screen}
+.hydrology-glow{left:57%;top:18%;width:34%;height:22%;border:3px solid rgba(67,216,255,.78);box-shadow:0 0 30px rgba(67,216,255,.42)}
+.terrain-glow{left:58%;top:45%;width:30%;height:30%;border:3px solid rgba(255,212,95,.72);box-shadow:0 0 30px rgba(255,212,95,.35)}
+.vegetation-glow{left:71%;top:43%;width:22%;height:25%;border:3px solid rgba(84,223,134,.72);box-shadow:0 0 30px rgba(84,223,134,.32)}
+body[data-mode="hydrology"] .hydrology-glow{opacity:1}
+body[data-mode="terrain"] .terrain-glow{opacity:1}
+body[data-mode="ndvi"] .vegetation-glow{opacity:1}
+body[data-mode="imagery"] .hero-surface-img{filter:saturate(1.16) contrast(1.08) brightness(.98)}
+body[data-mode="annotations"] .hero-surface-img{filter:saturate(1.1) contrast(1.06) brightness(.94)}
+.recovered-hero .caption{z-index:5;bottom:18px;right:18px;background:rgba(3,12,24,.83);backdrop-filter:blur(4px)}
+@media(max-width:1180px){.recovered-hero{height:420px}}
+
+
+/* Pass 12 — Strategic goal layout + layer-language recovery */
+.recovered-hero{
+  height:auto;
+  aspect-ratio:1400 / 572;
+  max-height:470px;
+}
+.hero-surface-img{
+  object-fit:contain;
+  background:#07111d;
+}
+.recovered-hero .caption{
+  max-width:360px;
+}
+.strategic-proof-row{
+  grid-template-columns:1.2fr 1fr .82fr;
+  align-items:stretch;
+  gap:10px;
+  padding:10px;
+}
+.strategic-block{
+  background:#0d1727;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px;
+}
+.strategic-block h3{
+  margin:0 0 8px;
+  color:#7fe8ff;
+  font-size:16px;
+  letter-spacing:-.01em;
+}
+.flow-steps{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:6px;
+}
+.flow-steps span{
+  background:#101d31;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 8px;
+  font-size:12px;
+  color:#d6eaff;
+  min-height:58px;
+}
+.flow-steps b{
+  display:inline-grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#123e5e;
+  color:#83e8ff;
+  margin-right:4px;
+}
+.evidence-mini{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.evidence-row{
+  display:grid;
+  grid-template-columns:1fr 72px 1.25fr;
+  gap:8px;
+  align-items:center;
+  padding:7px 8px;
+  border:1px solid rgba(38,58,85,.85);
+  background:#101d31;
+  border-radius:9px;
+  font-size:12px;
+}
+.evidence-row b{color:#f2fbff}
+.evidence-row span{color:var(--yellow);font-weight:900;text-align:center}
+.evidence-row em{color:#c8def3;font-style:normal;line-height:1.2}
+.mini-proof p{
+  margin:0 0 8px;
+  color:#d6eaff;
+  font-size:13px;
+  line-height:1.3;
+}
+.mini-proof p:last-child{margin-bottom:0}
+body[data-mode="imagery"] .evidence-row[data-evidence="imagery"],
+body[data-mode="hydrology"] .evidence-row[data-evidence="hydrology"],
+body[data-mode="terrain"] .evidence-row[data-evidence="terrain"],
+body[data-mode="ndvi"] .evidence-row[data-evidence="ndvi"],
+body[data-mode="annotations"] .evidence-row{
+  border-color:var(--blue);
+  background:#12314c;
+  box-shadow:0 0 0 1px rgba(47,186,255,.22) inset;
+}
+@media(max-width:1320px){
+  .strategic-proof-row{grid-template-columns:1fr;}
+  .flow-steps{grid-template-columns:repeat(5,1fr)}
+}
+@media(max-width:760px){
+  .flow-steps{grid-template-columns:1fr 1fr;}
+  .evidence-row{grid-template-columns:1fr;}
+}
+
+
+/* Pass 14 — Product proof layer and interaction meaning */
+.app-shell{padding:14px 18px 10px}
+.topbar{grid-template-columns:minmax(0,1fr) 520px;gap:16px;padding-bottom:12px}
+h1{font-size:34px;margin:6px 0 3px}.brand-block p{font-size:18px}.eyebrow{font-size:11px}
+.chip-row{margin-top:10px}.chip-row span{padding:7px 12px;font-size:11px}
+.objective-card{min-height:94px;padding:13px 16px;grid-template-columns:48px 1fr}.objective-card p{font-size:13px;line-height:1.34}.target-icon{font-size:34px}
+.main-grid{grid-template-columns:minmax(0,1fr) 390px;gap:12px;margin-top:12px}.map-card{padding:10px}.map-card-head{margin-bottom:8px}.map-card-head h2{font-size:21px}.map-card-head p{font-size:13px}.layer-tab{padding:7px 11px;font-size:12px}
+.recovered-hero{max-height:420px}.recovered-hero .caption{padding:11px 14px;max-width:340px}.caption strong{font-size:17px}.caption span{font-size:12px}
+.active-intel{padding:9px 12px;font-size:14px}.source-lanes{gap:6px}.source-lanes span{min-height:42px;padding:7px 9px;font-size:11px}.source-lanes span b{font-size:11px}
+.verdict-card{padding:18px}.verdict-card h2{font-size:25px}.claim-text{font-size:17px}.verdict{padding:10px;grid-template-columns:42px 1fr 76px}.action-card h3{font-size:19px}.action-card ul{line-height:1.58}
+.pass13-compressed{grid-template-columns:1.02fr 1.05fr .82fr;margin-top:10px;padding:9px;gap:9px}.strategic-block{padding:9px}.strategic-block h3{font-size:15px;margin-bottom:7px}.compact-flow{display:flex;align-items:center;gap:6px}.compact-flow span{position:relative;flex:1;min-height:44px;padding:8px 7px;font-size:11px;display:flex;align-items:center;justify-content:center;text-align:center}.compact-flow span:not(:last-child)::after{content:'→';position:absolute;right:-10px;color:var(--cyan);font-weight:900;z-index:5}.compact-flow b{margin-right:5px;width:19px;height:19px}
+.evidence-row{padding:6px 7px;font-size:11px;grid-template-columns:1fr 62px 1.18fr}.mini-proof p{font-size:12px;line-height:1.22;margin-bottom:6px}.footer-proof{margin-top:8px;padding:8px 12px;font-size:13px}
+body[data-mode="imagery"] .verdict.supported,body[data-mode="outcome"] .verdict.supported{border-color:var(--blue);box-shadow:0 0 0 1px rgba(47,186,255,.42) inset,0 0 18px rgba(47,186,255,.12)}
+body[data-mode="hydrology"] .verdict.partial{border-color:var(--yellow);box-shadow:0 0 0 1px rgba(255,212,95,.35) inset,0 0 18px rgba(255,212,95,.10)}
+body[data-mode="terrain"] .verdict.partial{border-color:var(--yellow);box-shadow:0 0 0 1px rgba(255,212,95,.35) inset,0 0 18px rgba(255,212,95,.10)}
+body[data-mode="ndvi"] .verdict.weak{border-color:var(--purple);box-shadow:0 0 0 1px rgba(185,161,255,.35) inset,0 0 18px rgba(185,161,255,.10)}
+body[data-mode="annotations"] .action-card{border-color:var(--blue);background:rgba(14,47,76,.35);border-radius:12px;padding:12px;margin-top:12px}
+@media(max-height:850px) and (min-width:1181px){.app-shell{padding-top:10px}.topbar{padding-bottom:9px}.recovered-hero{max-height:380px}.chip-row{margin-top:8px}.bottom-row{margin-top:8px}.footer-proof{display:none}}
+@media(max-width:1320px){.pass13-compressed{grid-template-columns:1fr}.compact-flow{display:grid;grid-template-columns:repeat(5,1fr)}}
+
+
+/* Pass 14 — Product proof layer: make each click produce an obvious intelligence output */
+.lens-output{
+  display:grid;
+  grid-template-columns:1fr 1.55fr 1.35fr 1.1fr;
+  gap:7px;
+  margin-top:8px;
+}
+.lens-output div{
+  background:#0c1b2d;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:8px 10px;
+  min-height:50px;
+}
+.lens-output small{
+  display:block;
+  color:#6fe4ff;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-weight:900;
+  margin-bottom:3px;
+}
+.lens-output strong{
+  display:block;
+  color:#f2fbff;
+  font-size:12px;
+  line-height:1.2;
+}
+body[data-mode="imagery"] .lens-output,
+body[data-mode="hydrology"] .lens-output,
+body[data-mode="terrain"] .lens-output,
+body[data-mode="ndvi"] .lens-output,
+body[data-mode="annotations"] .lens-output{
+  box-shadow:0 0 0 1px rgba(47,186,255,.18) inset;
+}
+body[data-mode="hydrology"] .lens-output div:nth-child(2),
+body[data-mode="terrain"] .lens-output div:nth-child(3),
+body[data-mode="ndvi"] .lens-output div:nth-child(3),
+body[data-mode="annotations"] .lens-output div:nth-child(4),
+body[data-mode="imagery"] .lens-output div:nth-child(2){
+  border-color:var(--blue);
+  background:#12314c;
+}
+.verdict.mode-active{
+  transform:translateX(-2px);
+  outline:2px solid rgba(67,216,255,.28);
+}
+body[data-mode="terrain"] .evidence-row[data-evidence="terrain"] span,
+body[data-mode="hydrology"] .evidence-row[data-evidence="hydrology"] span,
+body[data-mode="ndvi"] .evidence-row[data-evidence="ndvi"] span,
+body[data-mode="imagery"] .evidence-row[data-evidence="imagery"] span{
+  color:#ffffff;
+}
+@media(max-height:850px) and (min-width:1181px){
+  .lens-output{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
+  .lens-output div{min-height:43px;padding:7px 9px}
+  .lens-output strong{font-size:11px}
+  .lens-output small{font-size:9px;margin-bottom:2px}
+}
+@media(max-width:1180px){.lens-output{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.lens-output{grid-template-columns:1fr}}
+
+
+/* Historical lens overlay support. Pass 18 neutralizes fake controls and keeps only real mode-specific review surfaces. */
+.control-cover{
+  position:absolute;
+  z-index:6;
+  right:14px;
+  top:18px;
+  width:76px;
+  min-height:206px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  gap:3px;
+  padding:10px 8px;
+  border-radius:13px;
+  border:1px solid rgba(67,216,255,.18);
+  background:linear-gradient(180deg,rgba(5,13,24,.92),rgba(5,13,24,.72));
+  box-shadow:0 18px 30px rgba(0,0,0,.38);
+  color:#bfeeff;
+  font-size:10px;
+  text-align:center;
+  pointer-events:none;
+}
+.control-cover b{display:block;color:#70e5ff;font-size:10px;text-transform:uppercase;letter-spacing:.06em;line-height:1.05}
+.control-cover small{display:block;color:#aec7db;font-size:9px;line-height:1.1}
+.lens-wash{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .18s ease, background .18s ease;
+}
+.lens-layer{
+  position:absolute;
+  z-index:4;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .18s ease, transform .18s ease;
+}
+.hydrology-lens{
+  left:51.5%; top:18%; width:43%; height:43%;
+  background:
+    linear-gradient(115deg,transparent 28%,rgba(72,221,255,.12) 29%,rgba(72,221,255,.13) 33%,transparent 34%),
+    radial-gradient(ellipse at 45% 44%,rgba(63,211,255,.20),transparent 55%);
+  border-top:3px solid rgba(77,226,255,.92);
+  border-bottom:1px solid rgba(77,226,255,.35);
+  border-radius:24px 24px 18px 18px;
+  box-shadow:0 0 26px rgba(67,216,255,.32);
+}
+.hydrology-lens span{
+  position:absolute;left:5%;right:7%;top:46%;height:5px;border-radius:999px;
+  background:linear-gradient(90deg,transparent,rgba(88,232,255,.95),rgba(88,232,255,.55),transparent);
+  transform:rotate(-14deg);
+  box-shadow:0 0 18px rgba(88,232,255,.75);
+}
+.terrain-lens{
+  left:57%; top:44%; width:33%; height:34%;
+  border:3px solid rgba(255,214,91,.75);
+  border-radius:22px;
+  background:
+    repeating-linear-gradient(160deg,rgba(255,214,91,.00) 0 16px,rgba(255,214,91,.18) 17px 19px),
+    radial-gradient(ellipse at center,rgba(255,214,91,.18),rgba(255,214,91,.04) 65%,transparent);
+  box-shadow:0 0 30px rgba(255,214,91,.32);
+}
+.terrain-lens span{display:none}
+.vegetation-lens{
+  left:64%; top:36%; width:32%; height:44%;
+  border:3px solid rgba(84,223,134,.75);
+  border-radius:28px;
+  background:
+    radial-gradient(circle at 36% 42%,rgba(105,255,162,.48),transparent 35%),
+    radial-gradient(circle at 68% 62%,rgba(69,222,123,.38),transparent 40%),
+    linear-gradient(135deg,rgba(28,129,68,.16),rgba(28,129,68,.04));
+  box-shadow:0 0 32px rgba(84,223,134,.34);
+}
+.vegetation-lens span{display:none}
+.annotation-lens{
+  left:50.3%; top:16%; width:45%; height:72%;
+  border-radius:20px;
+  border:2px dashed rgba(96,220,255,.72);
+  background:radial-gradient(circle at 36% 28%,rgba(47,186,255,.23),transparent 10%),radial-gradient(circle at 48% 47%,rgba(47,186,255,.22),transparent 9%),radial-gradient(circle at 40% 62%,rgba(47,186,255,.20),transparent 9%);
+  box-shadow:0 0 26px rgba(47,186,255,.22);
+}
+.annotation-lens span{display:none}
+body[data-mode="imagery"] .lens-wash{
+  opacity:1;
+  background:linear-gradient(90deg,rgba(0,95,155,.14) 0 49.7%,transparent 49.8% 50.2%,rgba(23,151,191,.13) 50.3% 100%);
+}
+body[data-mode="imagery"] .hero-surface-img{filter:saturate(1.23) contrast(1.12) brightness(1.02)}
+body[data-mode="hydrology"] .hero-surface-img{filter:saturate(.92) contrast(1.08) brightness(.80)}
+body[data-mode="hydrology"] .lens-wash{opacity:1;background:rgba(5,29,45,.30)}
+body[data-mode="hydrology"] .hydrology-lens{opacity:1}
+body[data-mode="terrain"] .hero-surface-img{filter:saturate(.78) sepia(.18) contrast(1.13) brightness(.86)}
+body[data-mode="terrain"] .lens-wash{opacity:1;background:rgba(68,47,6,.14)}
+body[data-mode="terrain"] .terrain-lens{opacity:1}
+body[data-mode="ndvi"] .hero-surface-img{filter:saturate(.72) contrast(1.05) brightness(.78)}
+body[data-mode="ndvi"] .lens-wash{opacity:1;background:linear-gradient(90deg,rgba(0,0,0,.10),rgba(0,75,31,.22))}
+body[data-mode="ndvi"] .vegetation-lens{opacity:1}
+body[data-mode="annotations"] .hero-surface-img{filter:saturate(.98) contrast(1.05) brightness(.82)}
+body[data-mode="annotations"] .lens-wash{opacity:1;background:rgba(2,10,18,.10)}
+body[data-mode="annotations"] .annotation-lens{opacity:1}
+body[data-mode="outcome"] .control-cover{opacity:.70}
+body[data-mode="imagery"] .control-cover,
+body[data-mode="hydrology"] .control-cover,
+body[data-mode="terrain"] .control-cover,
+body[data-mode="ndvi"] .control-cover,
+body[data-mode="annotations"] .control-cover{opacity:.58}
+
+.interaction-truth{
+  margin-top:8px;
+  border:1px solid rgba(67,216,255,.24);
+  background:rgba(6,28,47,.56);
+  border-radius:12px;
+  padding:8px 11px;
+  color:#d8edf9;
+  font-size:12px;
+  line-height:1.35;
+}
+.interaction-truth b{color:#7fe8ff}
+
+
+/* Pass 18 — final sendability QA + control cleanup */
+.hero-surface-img{
+  transition:opacity .16s ease, filter .16s ease;
+}
+.hero-truth-tag{
+  position:absolute;
+  z-index:6;
+  right:16px;
+  top:18px;
+  width:132px;
+  padding:9px 10px;
+  border-radius:12px;
+  border:1px solid rgba(67,216,255,.32);
+  background:linear-gradient(180deg,rgba(3,12,24,.86),rgba(3,12,24,.62));
+  color:#bfeeff;
+  box-shadow:0 14px 30px rgba(0,0,0,.32);
+  pointer-events:none;
+  text-align:center;
+}
+.hero-truth-tag b{
+  display:block;
+  color:#6fe4ff;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  line-height:1.05;
+}
+.hero-truth-tag small{
+  display:block;
+  color:#bad4e6;
+  font-size:9px;
+  line-height:1.14;
+  margin-top:3px;
+}
+.control-cover,
+.lens-wash,
+.lens-layer{
+  display:none !important;
+}
+.case-link{
+  display:block;
+  margin-top:10px;
+  text-align:center;
+  color:#7fe8ff;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.02em;
+}
+.case-link:hover{text-decoration:underline;}
+body[data-hero-state="imagery"] .review-surface{box-shadow:0 0 0 1px rgba(47,186,255,.35) inset,0 0 24px rgba(47,186,255,.08)}
+body[data-hero-state="hydrology"] .review-surface{box-shadow:0 0 0 1px rgba(79,227,255,.42) inset,0 0 28px rgba(79,227,255,.10)}
+body[data-hero-state="terrain"] .review-surface{box-shadow:0 0 0 1px rgba(255,212,95,.42) inset,0 0 28px rgba(255,212,95,.10)}
+body[data-hero-state="ndvi"] .review-surface{box-shadow:0 0 0 1px rgba(84,223,134,.42) inset,0 0 28px rgba(84,223,134,.10)}
+body[data-hero-state="annotations"] .review-surface{box-shadow:0 0 0 1px rgba(47,186,255,.55) inset,0 0 30px rgba(47,186,255,.12)}
+.interaction-truth{
+  border-color:rgba(127,232,255,.34);
+}
+@media(max-height:850px) and (min-width:1181px){
+  .hero-truth-tag{right:12px;top:12px;width:116px;padding:7px 8px}
+  .hero-truth-tag b{font-size:9px}.hero-truth-tag small{font-size:8px}
+}
+
+
+/* Pass 18 final cleanup */
+.hero-truth-tag b{letter-spacing:.11em;}
+.hero-truth-tag small{max-width:118px;margin-left:auto;margin-right:auto;}
+.review-surface::after{
+  content:'';
+  position:absolute;
+  right:12px;
+  top:72px;
+  width:84px;
+  height:190px;
+  border-radius:15px;
+  background:linear-gradient(180deg,rgba(3,10,19,.55),rgba(3,10,19,.38));
+  border:1px solid rgba(74,215,255,.10);
+  pointer-events:none;
+  z-index:5;
+}
+/* The right-side patch intentionally prevents baked screenshot controls from reading as clickable UI. */
+@media(max-height:850px) and (min-width:1181px){.review-surface::after{top:58px;height:166px;width:76px}}
+
+/* Final close V2 — styled case study page */
+.case-shell{
+  width:min(1220px, calc(100vw - 48px));
+  margin:0 auto;
+  padding:34px 0 42px;
+}
+.case-shell .back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#89e8ff;
+  text-decoration:none;
+  border:1px solid var(--line2);
+  border-radius:999px;
+  padding:9px 14px;
+  background:rgba(12,30,50,.72);
+  font-weight:800;
+  margin-bottom:18px;
+}
+.case-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);
+  gap:18px;
+  align-items:stretch;
+  background:linear-gradient(145deg,rgba(13,24,40,.98),rgba(7,17,30,.98));
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:26px;
+  box-shadow:0 22px 70px rgba(0,0,0,.36);
+}
+.case-hero h1{
+  font-size:44px;
+  line-height:1.02;
+  margin:10px 0 10px;
+  max-width:780px;
+}
+.case-hero p{font-size:18px;line-height:1.48;color:#d7eaff;margin:0;max-width:760px}
+.case-answer{
+  border:1px solid var(--line2);
+  border-radius:18px;
+  padding:20px;
+  background:rgba(6,32,52,.82);
+}
+.case-answer b{display:block;color:#70e8ff;text-transform:uppercase;letter-spacing:.12em;font-size:13px;margin-bottom:10px}
+.case-answer p{font-size:20px;line-height:1.42;color:#fff}
+.case-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:16px;
+}
+.case-grid article,.case-proof{
+  background:rgba(13,24,40,.96);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 18px 44px rgba(0,0,0,.24);
+}
+.case-grid h2,.case-proof h2{margin:0 0 10px;color:#79e6ff;font-size:19px;letter-spacing:-.01em}
+.case-grid p{margin:0;color:#dbeeff;font-size:16px;line-height:1.45}
+.case-proof{margin-top:16px}
+.case-proof-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.case-proof-grid span{
+  border:1px solid var(--line2);
+  background:#101d31;
+  border-radius:15px;
+  padding:15px;
+  font-size:15px;
+  line-height:1.35;
+  color:#d9edff;
+}
+.case-proof-grid b{color:#fff;font-size:16px}
+@media(max-width:900px){
+  .case-shell{width:min(100vw - 28px, 1220px);padding-top:18px}
+  .case-hero,.case-grid,.case-proof-grid{grid-template-columns:1fr}
+  .case-hero h1{font-size:34px}
+}
+
+</style>
 </head>
 <body data-mode="outcome" data-hero-state="outcome">
   <main class="app-shell">
     <header class="topbar">
       <section class="brand-block">
-        <div class="eyebrow">Ray Gomez proof-of-work · Upstream Tech / Lens aligned · Pass 18</div>
+        <div class="eyebrow">Ray Gomez proof-of-work · Upstream Tech / Lens aligned · Final</div>
         <h1>Klamath Restoration Change Review</h1>
         <p>Public geospatial evidence → confidence → next human action</p>
         <div class="chip-row" aria-label="Trust frame">
@@ -146,6 +638,108 @@
 
   <a class="case-study-link" href="case-study.html" aria-label="Open internal case study">Open case study</a>
 
-  <script src="js/app.js"></script>
+  <script>
+/* Inline JS hotfix: Render-safe lens interactions. */
+
+const heroImages = {
+  outcome: 'assets/hero_outcome.png',
+  imagery: 'assets/hero_imagery.png',
+  hydrology: 'assets/hero_hydrology.png',
+  terrain: 'assets/hero_terrain.png',
+  ndvi: 'assets/hero_ndvi.png',
+  annotations: 'assets/hero_annotations.png'
+};
+
+const modeContent = {
+  outcome: {
+    captionTitle: 'Outcome mode',
+    caption: 'Major footprint change is supported; channel review is partial; vegetation needs more evidence.',
+    summary: 'Outcome mode ties the whole review together: visible change, confidence verdicts, and next human action.',
+    lensName: 'Outcome synthesis',
+    lensSupports: 'The overall stewardship review packet',
+    lensBoundary: 'Keeps weak claims gated',
+    lensAction: 'Compare, inspect, verify'
+  },
+  imagery: {
+    captionTitle: 'Imagery focus',
+    caption: 'The primary visual lane compares reservoir-era footprint against post-removal review condition.',
+    summary: 'Imagery mode highlights the broad before/after footprint: the strongest supported finding.',
+    lensName: 'Imagery',
+    lensSupports: 'Visible reservoir-footprint transition',
+    lensBoundary: 'Does not prove ecology or habitat recovery',
+    lensAction: 'Compare clear pre/post dates'
+  },
+  hydrology: {
+    captionTitle: 'Hydrography focus',
+    caption: 'The channel line is emphasized while other visual layers are quieted.',
+    summary: 'Hydrography mode focuses the channel question: useful context, still pending official geometry.',
+    lensName: 'Hydrography',
+    lensSupports: 'River/channel context and review line',
+    lensBoundary: 'Needs official geometry before stronger claim',
+    lensAction: 'Overlay hydrography / restoration maps'
+  },
+  terrain: {
+    captionTitle: 'Terrain focus',
+    caption: 'Exposed bank and former reservoir-bed zones are emphasized for field-review prioritization.',
+    summary: 'Terrain / 3DEP mode explains why exposed bank zones may deserve review without making ecological claims.',
+    lensName: 'Terrain / 3DEP',
+    lensSupports: 'Bank, slope, and exposed-bed context',
+    lensBoundary: 'Not a safety or erosion determination',
+    lensAction: 'Prioritize field review zones'
+  },
+  ndvi: {
+    captionTitle: 'Vegetation focus',
+    caption: 'Vegetation response remains a control-gated question until NDVI or monitoring data supports it.',
+    summary: 'Vegetation mode is deliberately conservative: NDVI or monitoring data is required before stronger claims.',
+    lensName: 'NDVI / vegetation',
+    lensSupports: 'Possible vegetation signal only',
+    lensBoundary: 'Low-med until index or monitoring data exists',
+    lensAction: 'Add NDVI or official monitoring'
+  },
+  annotations: {
+    captionTitle: 'Annotation focus',
+    caption: 'Review pins turn the visual into a human stewardship workflow.',
+    summary: 'Annotation mode turns the image into a work queue: inspect here, verify this, do not overclaim.',
+    lensName: 'Annotations',
+    lensSupports: 'Human review queue and stewardship actions',
+    lensBoundary: 'Pins mean inspect, not conclusion reached',
+    lensAction: 'Inspect marked review zones'
+  }
+};
+
+function setMode(mode) {
+  const content = modeContent[mode] || modeContent.outcome;
+  document.body.dataset.mode = mode;
+  document.body.dataset.heroState = mode;
+  document.querySelectorAll('.layer-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+  const hero = document.getElementById('heroSurfaceImage');
+  if (hero && heroImages[mode]) {
+    hero.src = heroImages[mode];
+    hero.alt = `${content.captionTitle}: mode-specific controlled review surface for Iron Gate.`;
+  }
+  const caption = document.getElementById('visualCaption');
+  caption.innerHTML = `<strong>${content.captionTitle}</strong><span>${content.caption}</span>`;
+  document.getElementById('layerSummary').textContent = content.summary;
+  const fields = {lensName:'lensName', lensSupports:'lensSupports', lensBoundary:'lensBoundary', lensAction:'lensAction'};
+  Object.entries(fields).forEach(([key,id]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = content[key] || '';
+  });
+  document.querySelectorAll('.verdict').forEach(v => v.classList.remove('mode-active'));
+  const verdictMap = {outcome:'imagery', imagery:'imagery', hydrology:'hydrology', terrain:'hydrology', ndvi:'ndvi', annotations:'imagery'};
+  const activeVerdict = document.querySelector(`.verdict[data-verdict="${verdictMap[mode] || 'imagery'}"]`);
+  if (activeVerdict) activeVerdict.classList.add('mode-active');
+}
+
+function init() {
+  Object.values(heroImages).forEach(src => { const img = new Image(); img.src = src; });
+  document.querySelectorAll('.layer-tab').forEach(btn => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
+  const dialog = document.getElementById('detailsDialog');
+  document.getElementById('openDetails').addEventListener('click', () => dialog.showModal());
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
 </body>
 </html>
