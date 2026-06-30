@@ -1,0 +1,41 @@
+{
+  "pass": "Pass 4",
+  "title": "Layer Readiness Matrix",
+  "rows": [
+    {
+      "layer": "Landsat",
+      "status": "Placeholder active",
+      "supports": "Land/water transition",
+      "confidence": "High for visible footprint change if clear dates align",
+      "replacement": "USGS EarthExplorer / Landsat export"
+    },
+    {
+      "layer": "NAIP",
+      "status": "Slot ready",
+      "supports": "High-res visual confirmation",
+      "confidence": "Raises visual confidence when available",
+      "replacement": "USDA NAIP screenshot/export"
+    },
+    {
+      "layer": "LiDAR / 3DEP",
+      "status": "Slot ready",
+      "supports": "Terrain, bank, slope context",
+      "confidence": "Prioritizes human review zones",
+      "replacement": "USGS 3DEP hillshade/slope"
+    },
+    {
+      "layer": "NDVI",
+      "status": "Optional slot",
+      "supports": "Possible vegetation signal",
+      "confidence": "Keeps vegetation conservative until validated",
+      "replacement": "Landsat/Sentinel NDVI"
+    },
+    {
+      "layer": "Hydrology",
+      "status": "Slot ready",
+      "supports": "River/channel context",
+      "confidence": "Supports partial channel verdict",
+      "replacement": "USGS NHD / official restoration map"
+    }
+  ]
+}

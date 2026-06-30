@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "start": "node server.js",
+    "smoke": "bash smoke_tests/final_smoke_test.sh"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "layer": "Esri World Imagery",
+    "type": "public basemap",
+    "role": "visual orientation and current imagery context",
+    "boundary": "not a date-controlled before/after comparison by itself"
+  },
+  {
+    "layer": "USGS Topo",
+    "type": "public basemap",
+    "role": "terrain, drainage, and place context",
+    "boundary": "not a substitute for DEM/slope processing"
+  },
+  {
+    "layer": "USGS Imagery",
+    "type": "public basemap",
+    "role": "public imagery context",
+    "boundary": "must be date-checked before supporting change claims"
+  },
+  {
+    "layer": "Former reservoir AOI overlay",
+    "type": "demonstration geometry",
+    "role": "marks review area for evidence organization",
+    "boundary": "approximate and must be replaced by verified geometry"
+  },
+  {
+    "layer": "Review pins",
+    "type": "human review annotation",
+    "role": "routes attention to inspection zones",
+    "boundary": "not detection or certainty"
+  }
+]

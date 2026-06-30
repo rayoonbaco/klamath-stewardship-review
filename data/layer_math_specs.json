@@ -1,0 +1,85 @@
+{
+  "pass": "17",
+  "purpose": "Implementation-ready geospatial math layer specification for Klamath Stewardship Review Agent.",
+  "review_bbox_wgs84": {
+    "name": "Iron Gate / Klamath review candidate AOI",
+    "note": "Bounding box to be refined with official geometry before production use.",
+    "west": -122.48,
+    "south": 41.90,
+    "east": -122.35,
+    "north": 42.02
+  },
+  "layers": [
+    {
+      "id": "landsat_surface_reflectance",
+      "source_family": "USGS Landsat Collection 2 Level-2 Surface Reflectance",
+      "role": "before/after land-water and vegetation-index review",
+      "inputs": ["red", "green", "nir", "swir1", "qa_pixel", "scene_date"],
+      "math": {
+        "ndvi": "(nir - red) / (nir + red)",
+        "ndwi": "(green - nir) / (green + nir)",
+        "mndwi": "(green - swir1) / (green + swir1)",
+        "water_delta": "post_water_mask - pre_water_mask"
+      },
+      "confidence_role": "Supports broad visible footprint transition and gates vegetation claims.",
+      "control_gate": "Reject or downgrade if cloud/shadow QA, date mismatch, seasonal mismatch, or low contrast blocks confidence.",
+      "replacement_path": "EarthExplorer / Landsat C2 L2 export clipped to AOI, rendered as RGB and index surfaces."
+    },
+    {
+      "id": "naip_aerial",
+      "source_family": "USDA NAIP aerial imagery",
+      "role": "higher-resolution visual confirmation lane",
+      "inputs": ["RGB", "NIR when available", "acquisition_date"],
+      "math": {
+        "visual_confirmation": "compare aligned high-resolution before/after or recent aerial frame",
+        "optional_ndvi": "(nir - red) / (nir + red) when 4-band NAIP exists"
+      },
+      "confidence_role": "Strengthens visual confirmation but does not certify ecological condition.",
+      "control_gate": "Do not compare if acquisition seasons or coverage dates are not comparable.",
+      "replacement_path": "USDA/FSA NAIP export or public tiled imagery clipped to AOI."
+    },
+    {
+      "id": "usgs_3dep_terrain",
+      "source_family": "USGS 3DEP DEM / LiDAR-derived elevation where available",
+      "role": "slope, hillshade, local relief, exposed bank context",
+      "inputs": ["DEM grid", "cell_size", "vertical_units"],
+      "math": {
+        "slope_degrees": "atan(sqrt(dzdx^2 + dzdy^2)) * 180/pi",
+        "hillshade": "255 * ((cos(zenith)*cos(slope)) + (sin(zenith)*sin(slope)*cos(azimuth-aspect)))",
+        "local_relief": "elevation - focal_mean(elevation, radius)"
+      },
+      "confidence_role": "Explains why exposed bank/reservoir-bed zones may deserve review.",
+      "control_gate": "Not an erosion, safety, or habitat determination without field/expert validation.",
+      "replacement_path": "USGS 3DEP DEM or LiDAR-derived raster clipped to AOI; generate hillshade/slope PNG."
+    },
+    {
+      "id": "hydrography",
+      "source_family": "USGS NHD / 3DHP / official restoration geometry",
+      "role": "river/channel context and channel reoccupation review",
+      "inputs": ["flowline", "waterbody", "official restoration channel geometry when available"],
+      "math": {
+        "channel_distance": "distance(pixel_or_zone, nearest_flowline)",
+        "channel_alignment": "overlap(post_visible_water_corridor, official_flowline_buffer)",
+        "review_zone": "buffer(flowline, review_distance_meters)"
+      },
+      "confidence_role": "Supports partial channel-review verdict; official geometry needed for stronger claim.",
+      "control_gate": "Do not claim historical channel reoccupation from imagery alone.",
+      "replacement_path": "NHD/3DHP flowlines or official restoration maps converted to GeoJSON overlay."
+    },
+    {
+      "id": "confidence_engine",
+      "source_family": "Ray review logic",
+      "role": "turn layer outputs into supported / partial / needs-evidence verdicts",
+      "inputs": ["source_strength", "visual_signal", "date_quality", "spatial_alignment", "expert_required"],
+      "math": {
+        "score": "0.30*source_strength + 0.25*visual_signal + 0.20*date_quality + 0.15*spatial_alignment - 0.25*expert_required",
+        "high": ">= 0.80",
+        "medium_high": "0.65 to 0.79",
+        "needs_evidence": "< 0.65 or expert_required gate triggered"
+      },
+      "confidence_role": "Makes uncertainty explicit and routes to human next action.",
+      "control_gate": "Expert-required topics remain partial/needs-evidence even with a strong-looking image.",
+      "replacement_path": "Use JSON review packets produced by scripts/layer_pipeline_plan.py."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Klamath Restoration Change Review - Pass 18</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-mode="outcome" data-hero-state="outcome">
+  <main class="app-shell">
+    <header class="topbar">
+      <section class="brand-block">
+        <div class="eyebrow">Ray Gomez proof-of-work · Upstream Tech / Lens aligned · Pass 18</div>
+        <h1>Klamath Restoration Change Review</h1>
+        <p>Public geospatial evidence → confidence → next human action</p>
+        <div class="chip-row" aria-label="Trust frame">
+          <span>Public data only</span>
+          <span>Possible change observed</span>
+          <span class="warn">Human review required</span>
+          <span>No ecological certainty claimed</span>
+        </div>
+      </section>
+      <aside class="objective-card">
+        <div class="target-icon">◎</div>
+        <div>
+          <b>Review objective</b>
+          <p>Determine whether post-removal public imagery supports visible land/water transition, channel review zones, exposed sediment/bank areas, and possible early vegetation response.</p>
+        </div>
+      </aside>
+    </header>
+
+    <section class="main-grid">
+      <article class="map-card" aria-label="Before and after controlled imagery review surface">
+        <div class="map-card-head">
+          <div>
+            <h2>Before / After Review Surface</h2>
+            <p>Final review surface with mode-specific evidence views and implementation-ready geospatial layer engine.</p>
+          </div>
+          <nav class="focus-tabs" aria-label="Layer focus modes">
+            <button class="layer-tab active" data-mode="outcome">Outcome lens</button>
+            <button class="layer-tab" data-mode="imagery">Imagery lens</button>
+            <button class="layer-tab" data-mode="hydrology">Hydro lens</button>
+            <button class="layer-tab" data-mode="terrain">3DEP lens</button>
+            <button class="layer-tab" data-mode="ndvi">NDVI lens</button>
+            <button class="layer-tab" data-mode="annotations">Annotation lens</button>
+          </nav>
+        </div>
+
+        <div class="review-surface recovered-hero" role="img" aria-label="Realistic before and after review surface for Iron Gate reservoir transition">
+          <img id="heroSurfaceImage" class="hero-surface-img" src="assets/hero_outcome.png" alt="Mode-specific before and after satellite-style review surface for the Iron Gate reservoir transition" />
+          <div class="hero-truth-tag" aria-hidden="true"><b>Review surface</b><small>controlled evidence view; real exports plug in through the evidence engine</small></div>
+          <div class="caption" id="visualCaption"><strong>Outcome mode</strong><span>Major footprint change is supported; channel review is partial; vegetation needs more evidence.</span></div>
+        </div>
+
+        <div class="active-intel"><b>Active intelligence</b><span id="layerSummary">A complex restoration case is reduced to a claim, confidence verdicts, and next human action.</span></div>
+
+        <section class="lens-output" aria-label="Active layer intelligence output">
+          <div><small>Active lens</small><strong id="lensName">Outcome synthesis</strong></div>
+          <div><small>Supports</small><strong id="lensSupports">Footprint change, partial channel review, vegetation caution</strong></div>
+          <div><small>Control gate</small><strong id="lensBoundary">No ecological certainty claimed</strong></div>
+          <div><small>Human action</small><strong id="lensAction">Compare, inspect, verify</strong></div>
+        </section>
+
+        <div class="interaction-truth"><b>Interaction truth:</b> lens buttons switch controlled review surfaces and update the intelligence output. Real Landsat, NAIP, 3DEP/LiDAR, NDVI, and hydrography exports plug into the evidence engine defined in this package.</div>
+
+        <div class="source-lanes visible-rail" aria-label="Visible source lanes">
+          <span data-lane="landsat"><b>Landsat</b> broad before/after footprint</span>
+          <span data-lane="naip"><b>NAIP</b> high-res confirmation</span>
+          <span data-lane="terrain"><b>3DEP / LiDAR</b> bank + slope context</span>
+          <span data-lane="ndvi"><b>NDVI</b> vegetation control gate</span>
+          <span data-lane="hydrology"><b>Hydrology</b> channel context</span>
+        </div>
+      </article>
+
+      <aside class="verdict-card" aria-label="Claim verdict and next human action">
+        <h2>Claim under review</h2>
+        <p class="claim-text">Public geospatial evidence supports visible land/water transition after dam removal and identifies stewardship review zones.</p>
+        <section class="verdicts">
+          <div class="verdict supported selected" data-verdict="imagery"><span>✓</span><div><b>Former reservoir footprint transition</b><small>Visible land/water change after removal</small></div><strong>Supported<br><em>High</em></strong></div>
+          <div class="verdict partial" data-verdict="hydrology"><span>≈</span><div><b>River channel review zone</b><small>Needs hydrography and official geometry</small></div><strong>Partial<br><em>Med-high</em></strong></div>
+          <div class="verdict weak" data-verdict="ndvi"><span>?</span><div><b>Early vegetation return</b><small>Needs NDVI or monitoring data</small></div><strong>Needs evidence<br><em>Low-med</em></strong></div>
+        </section>
+        <section class="action-card">
+          <h3>Next human action</h3>
+          <ul>
+            <li>Compare clear pre/post imagery dates</li>
+            <li>Inspect marked review zones</li>
+            <li>Verify with official restoration monitoring</li>
+          </ul>
+        </section>
+        <button class="details-button compact" id="openDetails" type="button">Evidence & guardrails</button>
+        <a class="case-link" href="case-study.html" target="_blank" rel="noopener">Open one-evening case study</a>
+      </aside>
+    </section>
+
+    <section class="bottom-row strategic-proof-row pass14-product-proof" aria-label="Orchestration, evidence confidence, and proof summary">
+      <div class="orchestration-mini strategic-block">
+        <h3>Agent orchestration</h3>
+        <div class="flow-steps compact-flow">
+          <span><b>1</b> Source intake</span>
+          <span><b>2</b> Layer filter</span>
+          <span><b>3</b> Change review</span>
+          <span><b>4</b> Confidence gate</span>
+          <span><b>5</b> Human action</span>
+        </div>
+      </div>
+
+      <div class="evidence-mini strategic-block" aria-label="Evidence confidence table">
+        <h3>Evidence-confidence table</h3>
+        <div class="evidence-row" data-evidence="imagery"><b>Footprint transition</b><span>High</span><em>Compare clear pre/post imagery</em></div>
+        <div class="evidence-row" data-evidence="hydrology"><b>Channel review zone</b><span>Med-high</span><em>Overlay hydrography / official geometry</em></div>
+        <div class="evidence-row" data-evidence="terrain"><b>Sediment / bank areas</b><span>Medium</span><em>Check terrain / field review</em></div>
+        <div class="evidence-row" data-evidence="ndvi"><b>Early vegetation signal</b><span>Low-med</span><em>Add NDVI or monitoring data</em></div>
+      </div>
+
+      <div class="mini-proof strategic-block">
+        <h3>What this proves</h3>
+        <p><b>Orchestration ability:</b> public evidence → confidence → human action.</p>
+        <p><b>Layer discipline:</b> the right source lane for the right question.</p>
+        <p><b>Responsible AI:</b> no ecological certainty claimed.</p>
+      </div>
+    </section>
+
+    <section class="one-evening-proof" aria-label="One evening proof process">
+      <div class="proof-head"><b>One-evening proof:</b> company fit → target need → public case → review claim → source lanes → layer math → confidence verdicts → deployable dashboard</div>
+      <div class="proof-answer"><b>Answer generated:</b> footprint transition supported; channel review partial; vegetation response needs more evidence.</div>
+    </section>
+
+    <footer class="footer-proof"><b>Status:</b> company-aligned proof package <span>System status: Final QA candidate · Render-ready static build</span></footer>
+  </main>
+
+  <dialog id="detailsDialog" class="details-dialog">
+    <form method="dialog"><button class="close" aria-label="Close details">×</button></form>
+    <h2>Evidence, guardrails & source lanes</h2>
+    <p class="dialog-lead">These details remain available for audit/QC while the first screen stays focused on the outcome.</p>
+    <div class="details-grid">
+      <section><h3>Layer readiness</h3><ul><li><b>Landsat:</b> broad before/after imagery lane.</li><li><b>NAIP:</b> high-resolution visual confirmation lane.</li><li><b>3DEP / LiDAR:</b> bank, slope, and exposed-terrain context.</li><li><b>NDVI:</b> vegetation claim control gate.</li><li><b>Hydrology:</b> river/channel review context.</li></ul></section>
+      <section><h3>Pass 18 technical layer engine</h3><ul><li><b>NDVI:</b> (NIR - Red) / (NIR + Red), used only as a vegetation support signal.</li><li><b>Water index:</b> NDWI/MNDWI style water-mask support for land/water transition.</li><li><b>Terrain:</b> DEM-derived slope, hillshade, local relief, and exposed-bank context.</li><li><b>Hydrology:</b> river/channel context from NHD/3DHP or official restoration geometry.</li><li><b>Confidence:</b> source strength + visibility + date quality + expert-required gates.</li></ul></section>
+      <section><h3>Evidence confidence</h3><ul><li><b>Supported:</b> visible footprint transition.</li><li><b>Partial:</b> channel review pending hydrography/official geometry.</li><li><b>Needs evidence:</b> vegetation response requires NDVI or monitoring data.</li></ul></section>
+      <section><h3>Guardrails</h3><ul><li>Public data only.</li><li>Possible change observed, not certified.</li><li>Human review required.</li><li>No ecological, legal, water-quality, or habitat-success claim.</li></ul></section>
+      <section><h3>One-evening proof</h3><p>Target company need → public case selection → review claim → source lanes → confidence verdicts → mode-specific controlled product dashboard → deployable static package. This demonstrates a repeatable process for converting company-specific geospatial problems into evidence-scored review products.</p></section>
+    
+      <section><h3>Final sendability QA</h3><ul><li>Mode buttons switch distinct controlled evidence surfaces.</li><li>Decorative map widgets have been neutralized.</li><li>Final smoke test checks current package only.</li><li>Evidence language is bounded: public data, human review, no ecological certainty.</li></ul></section>
+    </div>
+  </dialog>
+
+  <a class="case-study-link" href="case-study.html" aria-label="Open internal case study">Open case study</a>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

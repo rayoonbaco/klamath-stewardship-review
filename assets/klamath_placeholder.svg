@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540">
+  <defs>
+    <linearGradient id="before" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#d8c79d"/>
+      <stop offset="0.45" stop-color="#bda77a"/>
+      <stop offset="0.46" stop-color="#5d8fb3"/>
+      <stop offset="0.70" stop-color="#3e6d99"/>
+      <stop offset="0.71" stop-color="#9d8b62"/>
+      <stop offset="1" stop-color="#cab98d"/>
+    </linearGradient>
+    <linearGradient id="after" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#d6c090"/>
+      <stop offset="0.42" stop-color="#b89b68"/>
+      <stop offset="0.43" stop-color="#6b7d5a"/>
+      <stop offset="0.55" stop-color="#516f47"/>
+      <stop offset="0.56" stop-color="#7aa0b8"/>
+      <stop offset="0.58" stop-color="#5f8aa5"/>
+      <stop offset="0.59" stop-color="#ad9568"/>
+      <stop offset="1" stop-color="#d4bc87"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="540" fill="#111827"/>
+  <text x="38" y="54" font-family="Arial" font-size="32" fill="#f9fafb" font-weight="700">Klamath Restoration Change Review - Placeholder Visual</text>
+  <text x="38" y="88" font-family="Arial" font-size="18" fill="#cbd5e1">Replace these panels in Pass 2 with public imagery screenshots/exported layers.</text>
+  <rect x="38" y="120" width="540" height="330" rx="18" fill="url(#before)" stroke="#e5e7eb" stroke-width="2"/>
+  <rect x="622" y="120" width="540" height="330" rx="18" fill="url(#after)" stroke="#e5e7eb" stroke-width="2"/>
+  <text x="60" y="155" font-family="Arial" font-size="26" fill="#fff" font-weight="700">Before: reservoir-era pattern</text>
+  <text x="644" y="155" font-family="Arial" font-size="26" fill="#fff" font-weight="700">After: post-removal review pattern</text>
+  <path d="M695 370 C780 330, 820 260, 900 235 S1050 200, 1125 145" stroke="#dbeafe" stroke-width="12" fill="none" opacity="0.9"/>
+  <path d="M135 360 C230 330, 330 270, 480 170" stroke="#dbeafe" stroke-width="42" fill="none" opacity="0.55"/>
+  <g fill="#fbbf24" stroke="#111827" stroke-width="3">
+    <circle cx="760" cy="315" r="16"/><circle cx="895" cy="238" r="16"/><circle cx="1015" cy="205" r="16"/>
+  </g>
+  <text x="38" y="492" font-family="Arial" font-size="18" fill="#cbd5e1">Boundary: demo visual only. Does not certify ecological recovery, water quality, habitat condition, legal access, or restoration success.</text>
+</svg>

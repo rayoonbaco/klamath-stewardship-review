@@ -1,0 +1,60 @@
+{
+  "pass": "Pass 4",
+  "principle": "Data-ready placeholders: each layer has a defined purpose, confidence role, replacement path, and overclaim boundary.",
+  "layers": [
+    {
+      "id": "landsat",
+      "layer": "Landsat 8/9 public satellite imagery",
+      "current_status": "Placeholder active",
+      "purpose": "Before/after land-water transition and broad surface pattern comparison.",
+      "confidence_role": "Can support high confidence for visible reservoir footprint transition when clear dates align with official context.",
+      "replacement_path": "USGS EarthExplorer / Landsat Collection 2 Level-2 export or public screenshot; same AOI, comparable clear dates.",
+      "overclaim_boundary": "Does not prove ecological recovery, water quality, fish habitat success, or sediment stability."
+    },
+    {
+      "id": "naip",
+      "layer": "NAIP aerial imagery",
+      "current_status": "Slot ready",
+      "purpose": "Higher-resolution visual confirmation of surface conditions where available.",
+      "confidence_role": "Strengthens visual confirmation of exposed land, channels, roads, access marks, or vegetation texture.",
+      "replacement_path": "USDA NAIP imagery / coverage map / exported screenshot for California AOI.",
+      "overclaim_boundary": "Still visual review only; no scientific or legal conclusion from appearance alone."
+    },
+    {
+      "id": "lidar",
+      "layer": "LiDAR / USGS 3DEP terrain",
+      "current_status": "Slot ready",
+      "purpose": "Terrain, slope, bank, and exposed-bed context for prioritizing review zones.",
+      "confidence_role": "Supports why a marked zone may deserve field review; helps explain slope-sensitive or exposed-bank context.",
+      "replacement_path": "USGS 3DEP DEM, hillshade, slope image, or LiDAR-derived terrain export where available.",
+      "overclaim_boundary": "Does not certify erosion risk, safety, access, or restoration condition."
+    },
+    {
+      "id": "ndvi",
+      "layer": "NDVI / vegetation index",
+      "current_status": "Optional slot",
+      "purpose": "Check whether possible vegetation response has enough signal to mention.",
+      "confidence_role": "Can lift vegetation from low confidence to medium only when dates, imagery quality, and index output are comparable.",
+      "replacement_path": "Landsat/Sentinel NDVI or EVI before/after export, preferably same season and clear imagery.",
+      "overclaim_boundary": "No claim of successful revegetation without official monitoring or expert review."
+    },
+    {
+      "id": "hydrology",
+      "layer": "Hydrology / USGS NHD river context",
+      "current_status": "Slot ready",
+      "purpose": "Channel context so the agent does not guess visually where the river corridor should be reviewed.",
+      "confidence_role": "Supports partial confidence for river-channel reoccupation and flags where official maps are needed.",
+      "replacement_path": "USGS National Hydrography Dataset, official restoration map, or traced public river/channel layer.",
+      "overclaim_boundary": "Does not prove hydrologic performance, fish passage success, or ecological outcome."
+    },
+    {
+      "id": "annotations",
+      "layer": "Review annotations",
+      "current_status": "Active",
+      "purpose": "Convert imagery into a human review workflow with pins, confidence labels, and next actions.",
+      "confidence_role": "Makes the review auditable and action-oriented even while layer slots are placeholders.",
+      "replacement_path": "Review pins can be moved or replaced after real imagery/layers are inserted.",
+      "overclaim_boundary": "Pins mark review priorities, not automated detections or final conclusions."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "pass": "18",
+  "status": "final QA candidate",
+  "purpose": "Final sendability QA + control cleanup",
+  "boundary": "controlled review surfaces; real exports plug into evidence engine"
+}

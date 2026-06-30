@@ -1,0 +1,34 @@
+{
+  "sources": [
+    {
+      "name": "Official restoration context",
+      "use": "Confirms the event frame: dam removal complete, restoration continues, and formerly submerged lands are now review-relevant.",
+      "pass3_status": "Referenced as context only; no ecological conclusions are made.",
+      "example_url": "https://www.gov.ca.gov/2024/10/02/klamath-river-dams-fully-removed-ahead-of-schedule/"
+    },
+    {
+      "name": "NOAA Fisheries context",
+      "use": "Provides high-level habitat and channel context while keeping fish/ecology claims out of the dashboard verdict.",
+      "pass3_status": "Used for background and boundary-setting, not as proof of biological recovery.",
+      "example_url": "https://www.fisheries.noaa.gov/feature-story/worlds-biggest-dam-removal-project-open-420-miles-salmon-habitat-fall"
+    },
+    {
+      "name": "Public imagery time series",
+      "use": "Supports before/after visible change review around the Iron Gate reservoir footprint.",
+      "pass3_status": "Placeholder visual remains; Pass 4 replaces it with real imagery/screenshots.",
+      "example_url": "https://earthexplorer.usgs.gov/"
+    },
+    {
+      "name": "USGS National Map / 3DEP",
+      "use": "Provides elevation, slope, and terrain context for exposed-bank and field-review prioritization.",
+      "pass3_status": "Layer lane added; use only where it changes the human next step.",
+      "example_url": "https://www.usgs.gov/programs/national-geospatial-program/national-map"
+    },
+    {
+      "name": "Hydrography layer",
+      "use": "Adds river/channel context so the agent does not rely only on visual interpretation.",
+      "pass3_status": "Layer lane added; strengthens the channel reoccupation review point.",
+      "example_url": "https://www.usgs.gov/national-hydrography"
+    }
+  ]
+}

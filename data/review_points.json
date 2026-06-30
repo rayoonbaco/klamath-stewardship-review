@@ -1,0 +1,49 @@
+{
+  "review_points": [
+    {
+      "id": "P1",
+      "title": "Former reservoir footprint transition",
+      "observation": "Open-water reservoir area appears transitioned toward exposed land / river corridor after dam removal.",
+      "layer_support": "Before/after public imagery + official dam removal context",
+      "confidence": "High",
+      "confidence_key": "high",
+      "next_step": "Compare clear pre-removal and post-removal imagery dates; mark visible boundary change."
+    },
+    {
+      "id": "P2",
+      "title": "River channel review zone",
+      "observation": "River channel appears to reoccupy or sharpen through the former reservoir zone.",
+      "layer_support": "Imagery + hydrography overlay / context line",
+      "confidence": "Medium-high",
+      "confidence_key": "medhigh",
+      "next_step": "Overlay hydrography and compare official restoration maps if available."
+    },
+    {
+      "id": "P3",
+      "title": "Exposed sediment / bank zones",
+      "observation": "Exposed former reservoir bed may create visible sediment/bank zones that deserve stewardship monitoring.",
+      "layer_support": "Imagery + terrain / slope / 3DEP elevation context",
+      "confidence": "Medium",
+      "confidence_key": "medium",
+      "next_step": "Use terrain/slope context and defer erosion interpretation to expert or field review."
+    },
+    {
+      "id": "P4",
+      "title": "Possible early vegetation return",
+      "observation": "Some areas may show early vegetation response after exposure/restoration.",
+      "layer_support": "Imagery + optional NDVI/EVI if clear dates exist",
+      "confidence": "Low-medium",
+      "confidence_key": "lowmedium",
+      "next_step": "Add Landsat/Sentinel vegetation index or official restoration monitoring before stronger claims."
+    },
+    {
+      "id": "P5",
+      "title": "Needs better imagery gate",
+      "observation": "If cloud/date/resolution limits confidence, the agent stops and requests better imagery.",
+      "layer_support": "Data-quality and source-sufficiency check",
+      "confidence": "Control",
+      "confidence_key": "control",
+      "next_step": "Return: needs better imagery / needs expert source / monitor next image cycle."
+    }
+  ]
+}

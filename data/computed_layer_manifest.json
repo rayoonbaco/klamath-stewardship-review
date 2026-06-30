@@ -1,0 +1,95 @@
+{
+  "pass": "17",
+  "status": "implementation scaffold ready",
+  "validation": {
+    "ok": true,
+    "failures": [],
+    "layer_count": 5
+  },
+  "expected_outputs": [
+    {
+      "id": "before_rgb",
+      "type": "png",
+      "from": "Landsat/NAIP RGB export",
+      "used_for": "pre-removal context"
+    },
+    {
+      "id": "after_rgb",
+      "type": "png",
+      "from": "Landsat/NAIP RGB export",
+      "used_for": "post-removal context"
+    },
+    {
+      "id": "water_delta",
+      "type": "png/geojson",
+      "from": "NDWI/MNDWI masks",
+      "used_for": "land/water transition support"
+    },
+    {
+      "id": "hillshade_slope",
+      "type": "png",
+      "from": "3DEP DEM",
+      "used_for": "terrain / exposed bank review"
+    },
+    {
+      "id": "ndvi_delta",
+      "type": "png",
+      "from": "NDVI before/after",
+      "used_for": "vegetation control gate"
+    },
+    {
+      "id": "channel_overlay",
+      "type": "geojson",
+      "from": "NHD/3DHP/official geometry",
+      "used_for": "channel review"
+    }
+  ],
+  "layers": [
+    {
+      "id": "landsat_surface_reflectance",
+      "math_keys": [
+        "ndvi",
+        "ndwi",
+        "mndwi",
+        "water_delta"
+      ],
+      "replacement_path": "EarthExplorer / Landsat C2 L2 export clipped to AOI, rendered as RGB and index surfaces."
+    },
+    {
+      "id": "naip_aerial",
+      "math_keys": [
+        "visual_confirmation",
+        "optional_ndvi"
+      ],
+      "replacement_path": "USDA/FSA NAIP export or public tiled imagery clipped to AOI."
+    },
+    {
+      "id": "usgs_3dep_terrain",
+      "math_keys": [
+        "slope_degrees",
+        "hillshade",
+        "local_relief"
+      ],
+      "replacement_path": "USGS 3DEP DEM or LiDAR-derived raster clipped to AOI; generate hillshade/slope PNG."
+    },
+    {
+      "id": "hydrography",
+      "math_keys": [
+        "channel_distance",
+        "channel_alignment",
+        "review_zone"
+      ],
+      "replacement_path": "NHD/3DHP flowlines or official restoration maps converted to GeoJSON overlay."
+    },
+    {
+      "id": "confidence_engine",
+      "math_keys": [
+        "score",
+        "high",
+        "medium_high",
+        "needs_evidence"
+      ],
+      "replacement_path": "Use JSON review packets produced by scripts/layer_pipeline_plan.py."
+    }
+  ]
+}
